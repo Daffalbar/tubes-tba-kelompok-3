@@ -1,26 +1,19 @@
 package main
 
-import "fmt"
-
-func main() {
-	kode := "total = (harga + 500) * jumlah;"
-	fmt.Print(splitter(kode))
-}
-
-func splitter(kode string) []string {
+func Split(kode string) []string {
 	output := []string{}
 	temp := ""
 
-	for i:=0; i< len(kode); i++{
-		c:= rune(kode[i])
+	for i := 0; i < len(kode); i++ {
+		c := rune(kode[i])
 
-		if c == ' ' {
-			if temp != ""{
+		if c == ' ' || c == '\t' || c == '\n' || c == '\r' {
+			if temp != "" {
 				output = append(output, temp)
 				temp = ""
 			}
-		} else if c == '+' || c == '-' || c == '*' || c== '/' || c == '=' || c == '(' || c== ')' || c == ';' {
-			if temp != ""{
+		} else if c == '+' || c == '-' || c == '*' || c == '/' || c == '=' || c == '(' || c == ')' || c == ';' {
+			if temp != "" {
 				output = append(output, temp)
 				temp = ""
 			}
