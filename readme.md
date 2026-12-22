@@ -1,5 +1,4 @@
 # Tugas Proyek Teori Bahasa dan Automata
-Pengenal token untuk subset bahasa C++ menggunakan multi-DFA, ditulis dengan Go.
 
 ## Anggota Kelompok 3
 1. M. Daffa Aulia Albar (108072530028)
