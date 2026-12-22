@@ -1,0 +1,1 @@
+nilai = ( tugas + uts + uas ) / 3 ;

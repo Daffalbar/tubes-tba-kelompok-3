@@ -7,7 +7,7 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Println("Penggunaan: go run . path/to/input.cpp")
+		fmt.Println("Command salah, ikuti: go run . path/to/input.cpp")
 		return
 	}
 

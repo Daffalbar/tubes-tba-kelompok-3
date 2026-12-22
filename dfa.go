@@ -121,7 +121,7 @@ func MultiDFA(words []string) ([]Token, bool) {
 			return nil, false
 		}
 		if token == "VAR" && !(i+1 < len(words) && words[i+1] == "=") {
-	    token = "ID"
+	    	token = "ID"
 		}
 		tokens = append(tokens, token)
 	}
