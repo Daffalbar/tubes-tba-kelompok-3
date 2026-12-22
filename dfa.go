@@ -2,12 +2,35 @@ package main
 
 type Token = string
 
+var keywords = []string{"int", "float", "char", "if", "else", "while", "for", "return"}
+
 func isHuruf(c byte) bool {
 	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_'
 }
 
 func isAngka(c byte) bool {
 	return c >= '0' && c <= '9'
+}
+
+func dfaKeyword(s string) string {
+	for i := 0; i < len(keywords); i++ {
+		kata := keywords[i]
+		if len(s) != len(kata) {
+			continue
+		}
+
+		state := 0
+		for j := 0; j < len(s); j++ {
+			if s[j] == kata[state] {
+				state++
+			}
+		}
+
+		if state == len(kata) {
+			return "KEYWORD"
+		}
+	}
+	return ""
 }
 
 func dfaVariable(s string) string {
@@ -103,7 +126,10 @@ func MultiDFA(words []string) ([]Token, bool) {
 	}
 
 	for i := 0; i < len(words); i++ {
-		token := dfaVariable(words[i])
+		token := dfaKeyword(words[i])
+		if token == "" {
+			token = dfaVariable(words[i])
+		}
 		if token == "" {
 			token = dfaInteger(words[i])
 		}
@@ -119,6 +145,9 @@ func MultiDFA(words []string) ([]Token, bool) {
 
 		if token == "" {
 			return nil, false
+		}
+		if token == "VAR" && !(i+1 < len(words) && words[i+1] == "=") {
+			token = "ID"
 		}
 		tokens = append(tokens, token)
 	}
